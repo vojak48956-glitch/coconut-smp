@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coconut SMP</title>
+<meta name="claude:search" content="Landing page for Coconut SMP, a Minecraft survival multiplayer server with a player economy. Shows the server address, how to join from Java and Bedrock Edition, the three economy systems (player trading, an auction house and selling items to the server shop), and a button that opens the live Dynmap world map. Dark coconut-husk palette with cream notice panels, a slab display face and a stencilled address block. Also called the Coconut SMP server site or Coconut SMP web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,100,1&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: market notice board — dark coconut husk ground, cream notice panels, one palm-green accent, gold reserved for coin amounts. Single dark world by choice. Single column, numbered sections. */
+:root{
+  --husk:#241a12; --husk-2:#30231a; --husk-3:#3d2c20; --shell:#120c08;
+  --flesh:#f6eee2; --flesh-dim:#bcab98; --palm:#8fd14f; --gold:#e3a93c;
+  --line:#4b382a; --radius:4px;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Karla','Segoe UI',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--husk);color:var(--flesh);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:900;font-variation-settings:'SOFT' 100,'WONK' 1;line-height:1.05;text-wrap:balance;margin:0}
+a{color:var(--palm)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--palm);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:64px 0 48px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--palm);font-weight:700;margin:0 0 18px}
+.hero h1{font-size:clamp(52px,13vw,112px);letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--palm)}
+.lede{font-size:clamp(18px,2.4vw,21px);color:var(--flesh-dim);max-width:34em;margin:20px 0 0}
+.ipcard{margin:36px 0 0;display:inline-flex;flex-wrap:wrap;align-items:center;gap:16px;background:var(--shell);border:2px dashed var(--line);border-radius:var(--radius);padding:18px 22px}
+.ipcard .lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--flesh-dim);display:block;margin-bottom:4px}
+.ipcard code{font-family:var(--body);font-weight:700;font-size:clamp(18px,4.4vw,26px);letter-spacing:-.01em;color:var(--flesh);word-break:break-all}
+#copy{font-family:var(--body);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;background:var(--palm);color:var(--shell);border:0;border-radius:var(--radius);padding:12px 18px;cursor:pointer;transition:transform .12s ease,background .12s ease}
+#copy:hover{transform:translateY(-1px)}
+#copy[data-done="1"]{background:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.chips li{font-size:13px;font-weight:500;color:var(--flesh-dim);border:1px solid var(--line);border-radius:999px;padding:5px 13px}
+.maplink{display:inline-flex;align-items:center;gap:9px;margin:28px 0 0;font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--palm);text-decoration:none;border:2px solid var(--palm);border-radius:var(--radius);padding:13px 20px;transition:background .12s ease,color .12s ease}
+.maplink:hover,.maplink:focus-visible{background:var(--palm);color:var(--shell)}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Survival multiplayer &middot; Java and Bedrock</p>
+    <h1>Coconut<br><em>SMP</em></h1>
+    <p class="lede">A survival server where you can actually earn. Trade straight with other players, list your gear in the auction house, or sell it to the server for coconuts.</p>
+    <div class="ipcard">
+      <div>
+        <span class="lbl">Server address</span>
+        <code id="ip">mc.coconutsmp.is-a.dev</code>
+      </div>
+      <button id="copy" type="button">Copy</button>
+    </div>
+    <ul class="chips">
+      <li>Java port 25565</li>
+      <li>Bedrock port 19132</li>
+      <li>Crossplay via Geyser</li>
+      <li>Beta</li>
+    </ul>
+    <a class="maplink" href="https://map.coconutsmp.is-a.dev">Open the live map <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</header>
+
+<style>
+.frond{display:block;margin:0 auto;opacity:.5}
+.sec{padding:56px 0;border-bottom:1px solid var(--line)}
+.sec>.wrap>.num{font-family:var(--display);font-weight:900;font-size:14px;color:var(--palm);letter-spacing:.2em;margin:0 0 10px}
+.sec h2{font-size:clamp(30px,6vw,44px);letter-spacing:-.015em}
+.sec .intro{color:var(--flesh-dim);max-width:36em;margin:14px 0 0}
+</style>
+
+<style>
+.joins{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:32px 0 0}
+.panel{background:var(--flesh);color:var(--shell);border-radius:var(--radius);padding:24px}
+.panel h3{font-size:24px;margin:0 0 4px;font-variation-settings:'SOFT' 100,'WONK' 1}
+.panel .sub{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#6d5a46;font-weight:700;margin:0 0 16px}
+.panel ol{margin:0;padding-left:20px}
+.panel li{margin:0 0 9px}
+.panel li:last-child{margin:0}
+.panel b{background:#e6dbc9;border-radius:3px;padding:1px 6px;font-weight:700;word-break:break-all}
+.warn{margin:18px 0 0;background:var(--husk-2);border-left:3px solid var(--gold);border-radius:var(--radius);padding:14px 18px;font-size:15px;color:var(--flesh-dim)}
+.warn strong{color:var(--flesh)}
+</style>
+<section class="sec">
+  <div class="wrap">
+    <p class="num">01</p>
+    <h2>How to join</h2>
+    <p class="intro">The server runs on Paper with Geyser, so Bedrock players on phone, console and Windows can get in too.</p>
+    <div class="joins">
+      <div class="panel">
+        <h3>Java Edition</h3>
+        <p class="sub">PC &middot; 1.21+</p>
+        <ol>
+          <li>Multiplayer &rarr; Add Server</li>
+          <li>Server Address: <b>mc.coconutsmp.is-a.dev</b></li>
+          <li>Leave the port blank, it uses 25565</li>
+          <li>Done &rarr; Join Server</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Bedrock Edition</h3>
+        <p class="sub">Android &middot; iOS &middot; Windows &middot; consoles</p>
+        <ol>
+          <li>Play &rarr; Servers &rarr; Add Server</li>
+          <li>Address: <b>mc.coconutsmp.is-a.dev</b></li>
+          <li>Port: <b>19132</b></li>
+          <li>Save and join</li>
+        </ol>
+      </div>
+    </div>
+    <p class="warn"><strong>Bedrock players have to type the port.</strong> Bedrock doesn't read SRV records, so the port can't be hidden behind the address the way it can in Java.</p>
+  </div>
+</section>
+
+<svg class="frond" width="120" height="28" viewBox="0 0 120 28" aria-hidden="true" fill="none" stroke="#8fd14f" stroke-width="1.6" stroke-linecap="round"><path d="M60 24V8"/><path d="M60 10c-7-6-16-7-24-5 6 5 16 7 24 5Z"/><path d="M60 10c7-6 16-7 24-5-6 5-16 7-24 5Z"/><path d="M60 17c-6-5-13-6-20-4 5 4 14 6 20 4Z"/><path d="M60 17c6-5 13-6 20-4-5 4-14 6-20 4Z"/></svg>
+
+<style>
+.feats{display:grid;gap:14px;margin:32px 0 0}
+.feat{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;background:var(--husk-2);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.feat .mark{font-family:var(--display);font-weight:900;font-size:34px;color:var(--husk-3);line-height:1;font-variation-settings:'SOFT' 100,'WONK' 1}
+.feat h3{font-size:25px;margin:0 0 8px}
+.feat p{margin:0;color:var(--flesh-dim)}
+.cmds{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.cmds li{font-size:14px;font-weight:700;color:var(--palm);background:var(--shell);border-radius:3px;padding:6px 11px}
+@media (max-width:460px){.feat{grid-template-columns:1fr;gap:12px}}
+</style>
+<section class="sec">
+  <div class="wrap">
+    <p class="num">02</p>
+    <h2>Three ways to earn here</h2>
+    <p class="intro">The currency is the coconut. You get them by selling to the server, from other players, or out of the auction house.</p>
+    <div class="feats">
+      <article class="feat">
+        <div class="mark">01</div>
+        <div>
+          <h3>Trading</h3>
+          <p>A two-player swap in one window. Both of you see what the other is putting in, and the deal only goes through once you both hit confirm. Coconuts can go into the trade as well, not just items.</p>
+          <ul class="cmds">
+            <li>/trade &lt;player&gt;</li>
+            <li>/trade accept</li>
+            <li>/trade deny</li>
+          </ul>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="mark">02</div>
+        <div>
+          <h3>Auction house</h3>
+          <p>The auction house runs around the clock, even while you're offline. List an item at a fixed price or put it up for bidding and let people fight over it. Anything that doesn't sell comes back to your collect box.</p>
+          <ul class="cmds">
+            <li>/ah</li>
+            <li>/ah sell &lt;price&gt;</li>
+            <li>/ah bid &lt;id&gt; &lt;amount&gt;</li>
+            <li>/ah mine</li>
+            <li>/ah collect</li>
+          </ul>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="mark">03</div>
+        <div>
+          <h3>Selling</h3>
+          <p>When you'd rather not wait for a buyer, sell straight to the server at a fixed price. Good for farms, since wheat, coal and iron go out hundreds at a time in a single command.</p>
+          <ul class="cmds">
+            <li>/sell</li>
+            <li>/sell hand</li>
+            <li>/sell all &lt;item&gt;</li>
+            <li>/balance</li>
+            <li>/pay &lt;player&gt; &lt;amount&gt;</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.tablewrap{overflow-x:auto;margin:28px 0 0}
+table{border-collapse:collapse;width:100%;min-width:320px;font-size:16px}
+caption{text-align:left;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--flesh-dim);font-weight:700;padding:0 0 12px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--flesh-dim)}
+td.price{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--gold);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+</style>
+<section class="sec">
+  <div class="wrap">
+    <p class="num">03</p>
+    <h2>Buy-back prices</h2>
+    <p class="intro">These are the base prices the server pays when you run /sell. They move depending on what the server already has too much of.</p>
+    <div class="tablewrap">
+      <table>
+        <caption>Sample from config.yml &middot; price per item</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col">Command</th><th scope="col" style="text-align:right">Coconuts</th></tr></thead>
+        <tbody>
+          <tr><td>Wheat</td><td>/sell all wheat</td><td class="price">2</td></tr>
+          <tr><td>Coal</td><td>/sell all coal</td><td class="price">4</td></tr>
+          <tr><td>Iron ingot</td><td>/sell all iron_ingot</td><td class="price">12</td></tr>
+          <tr><td>Gold ingot</td><td>/sell all gold_ingot</td><td class="price">24</td></tr>
+          <tr><td>Emerald</td><td>/sell all emerald</td><td class="price">60</td></tr>
+          <tr><td>Diamond</td><td>/sell all diamond</td><td class="price">120</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+.rules{counter-reset:r;list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.rules li{counter-increment:r;position:relative;padding-left:38px;color:var(--flesh-dim)}
+.rules li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:var(--display);font-weight:900;font-size:15px;color:var(--palm)}
+.rules strong{color:var(--flesh)}
+</style>
+<section class="sec">
+  <div class="wrap">
+    <p class="num">04</p>
+    <h2>Rules</h2>
+    <ol class="rules">
+      <li><strong>No griefing.</strong> Other people's builds and chests get left alone.</li>
+      <li><strong>No cheats.</strong> X-ray, fly, autoclicker and killaura are a ban.</li>
+      <li><strong>A deal is a deal.</strong> Once a trade is confirmed nothing comes back, misclick or not.</li>
+      <li><strong>No scamming in the auction.</strong> Empty shulkers and renamed items passed off as the real thing mean a ban.</li>
+      <li><strong>PvP only when both agree.</strong> Outside the PvP zones, no jumping people and no spawn killing.</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+footer{padding:44px 0 56px}
+.footgrid{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
+.footgrid p{margin:0;font-size:15px;color:var(--flesh-dim)}
+.brand{font-family:var(--display);font-weight:900;font-size:19px;color:var(--flesh);font-variation-settings:'SOFT' 100,'WONK' 1}
+.note{max-width:30em;font-size:14px}
+</style>
+<footer>
+  <div class="wrap footgrid">
+    <div>
+      <p class="brand">Haz33mn_Dev</p>
+      <p>coconutsmp.is-a.dev</p>
+    </div>
+    <p class="note">The server runs on hardware at home, so it drops or restarts now and then. If you can't get in, give it a few minutes and try again.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('copy');
+  var ip=document.getElementById('ip').textContent.trim();
+  btn.addEventListener('click',function(){
+    var done=function(){btn.textContent='Copied';btn.dataset.done='1';setTimeout(function(){btn.textContent='Copy';btn.dataset.done='';},1800);};
+    try{
+      navigator.clipboard.writeText(ip).then(done,function(){btn.textContent='Select it';});
+    }catch(e){btn.textContent='Select it';}
+  });
+})();
+</script>
+</body>
+</html>
