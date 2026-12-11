@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coconut SMP</title>
-<meta name="claude:search" content="Landing page for Coconut SMP, a Minecraft survival multiplayer server with a player economy. Shows the server address, how to join from Java and Bedrock Edition, the three economy systems (player trading, an auction house and selling items to the server shop), and a button that opens the live Dynmap world map. Dark coconut-husk palette with cream notice panels, a slab display face and a stencilled address block. Also called the Coconut SMP server site or Coconut SMP web.">
+<meta name="claude:search" content="Landing page for Coconut SMP, a Minecraft survival multiplayer server with a player economy. Shows the server address, how to join from Java and Bedrock Edition, and the three economy systems: player trading, an auction house and selling items to the server shop. Dark coconut-husk palette with cream notice panels, a slab display face and a stencilled address block. Also called the Coconut SMP server site or Coconut SMP web.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,100,1&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
@@ -60,12 +60,10 @@ a{color:var(--palm)}
       <button id="copy" type="button">Copy</button>
     </div>
     <ul class="chips">
-      <li>Java port 25565</li>
-      <li>Bedrock port 19132</li>
-      <li>Crossplay via Geyser</li>
+      <li>Java Edition</li>
+      <li>Bedrock not open yet</li>
       <li>Beta</li>
     </ul>
-    <a class="maplink" href="https://map.coconutsmp.is-a.dev">Open the live map <span aria-hidden="true">&rarr;</span></a>
   </div>
 </header>
 
@@ -93,7 +91,7 @@ a{color:var(--palm)}
   <div class="wrap">
     <p class="num">01</p>
     <h2>How to join</h2>
-    <p class="intro">The server runs on Paper with Geyser, so Bedrock players on phone, console and Windows can get in too.</p>
+    <p class="intro">The server runs on Paper. Java Edition is open now; Bedrock is set up but not reachable from outside the host's network yet.</p>
     <div class="joins">
       <div class="panel">
         <h3>Java Edition</h3>
@@ -101,22 +99,22 @@ a{color:var(--palm)}
         <ol>
           <li>Multiplayer &rarr; Add Server</li>
           <li>Server Address: <b>mc.coconutsmp.is-a.dev</b></li>
-          <li>Leave the port blank, it uses 25565</li>
+          <li>Leave the port blank</li>
           <li>Done &rarr; Join Server</li>
         </ol>
       </div>
       <div class="panel">
         <h3>Bedrock Edition</h3>
-        <p class="sub">Android &middot; iOS &middot; Windows &middot; consoles</p>
+        <p class="sub">Not open yet</p>
         <ol>
-          <li>Play &rarr; Servers &rarr; Add Server</li>
-          <li>Address: <b>mc.coconutsmp.is-a.dev</b></li>
-          <li>Port: <b>19132</b></li>
-          <li>Save and join</li>
+          <li>Geyser and Floodgate are installed and running</li>
+          <li>Bedrock needs its own UDP route in, which isn't set up</li>
+          <li>For now only Java Edition reaches the server</li>
+          <li>This page gets the address once that changes</li>
         </ol>
       </div>
     </div>
-    <p class="warn"><strong>Bedrock players have to type the port.</strong> Bedrock doesn't read SRV records, so the port can't be hidden behind the address the way it can in Java.</p>
+    <p class="warn"><strong>The server runs on a phone at home.</strong> It isn't on around the clock, so if the address doesn't answer, it is probably switched off rather than broken.</p>
   </div>
 </section>
 
